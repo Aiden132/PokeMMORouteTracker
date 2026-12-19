@@ -2,7 +2,7 @@ package pokemon
 
 import "strings"
 
-func MatchRoute(index RouteIndex, ocrText string) (string, []Pokemon, bool) {
+func MatchRoute(index RouteIndex, ocrText string) (string, []Encounter, bool) {
 	search := normalizeLocation(ocrText)
 
 	if search == "" {
@@ -10,8 +10,8 @@ func MatchRoute(index RouteIndex, ocrText string) (string, []Pokemon, bool) {
 	}
 
 	//Match
-	if pokemons, exists := index[search]; exists {
-		return search, pokemons, true
+	if encounters, exists := index[search]; exists {
+		return search, encounters, true
 	}
 
 	//Fuzzy

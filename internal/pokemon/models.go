@@ -1,5 +1,15 @@
 package pokemon
 
+type Encounter struct {
+	Pokemon  Pokemon
+	Location Location
+}
+
+type PokemonEncounters struct {
+    Pokemon    Pokemon
+    Encounters []Location
+}
+
 type Pokemon struct {
 	ID          int    `json:"id"`
 	Name        string `json:"name"`

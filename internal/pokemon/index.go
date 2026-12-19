@@ -1,10 +1,8 @@
 package pokemon
 
-import (
-	"strings"
-)
+import "strings"
 
-type RouteIndex map[string][]Pokemon
+type RouteIndex map[string][]Encounter
 
 func BuildRouteIndex(pokemons []Pokemon) RouteIndex {
 	index := make(RouteIndex)
@@ -23,7 +21,12 @@ func BuildRouteIndex(pokemons []Pokemon) RouteIndex {
 
 			key := strings.ToLower(name)
 
-			index[key] = append(index[key], p)
+			encounter := Encounter{
+				Pokemon:  p,
+				Location: location,
+			}
+
+			index[key] = append(index[key], encounter)
 		}
 	}
 

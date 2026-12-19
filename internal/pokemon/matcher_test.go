@@ -5,11 +5,21 @@ import "testing"
 func TestMatchRouteFuzzy(t *testing.T) {
 	index := RouteIndex{
 		"viridian forest": {
-			{Name: "Pikachu"},
+			{
+				Pokemon: Pokemon{
+					ID:   25,
+					Name: "Pikachu",
+				},
+				Location: Location{
+					LocationName:     "Viridian Forest",
+					LocationNameFull: "Viridian Forest",
+					RarityDay:        "20%",
+				},
+			},
 		},
 	}
 
-	name, pokemons, found := MatchRoute(index, "Viridian Forst")
+	name, encounters, found := MatchRoute(index, "Viridian Forst")
 
 	if !found {
 		t.Fatal("Expected fuzzy match")
@@ -19,7 +29,15 @@ func TestMatchRouteFuzzy(t *testing.T) {
 		t.Fatalf("Expected Viridian Forest, got %s", name)
 	}
 
-	if len(pokemons) != 1 {
-		t.Fatalf("Expected 1 Pokémon, got %d", len(pokemons))
+	if len(encounters) != 1 {
+		t.Fatalf("Expected 1 encounter, got %d", len(encounters))
+	}
+
+	if encounters[0].Pokemon.Name != "Pikachu" {
+		t.Fatalf("Expected Pikachu, got %s", encounters[0].Pokemon.Name)
+	}
+
+	if encounters[0].Location.RarityDay != "20%" {
+		t.Fatalf("Expected 20%% encounter rate, got %s", encounters[0].Location.RarityDay)
 	}
 }

@@ -1,7 +1,7 @@
 package main
 
 import (
-	"log"
+	"os"
 
 	"github.com/Aiden132/PokeMMORouteTracker/internal/app"
 	"github.com/Aiden132/PokeMMORouteTracker/internal/config"
@@ -14,6 +14,7 @@ func main() {
     application := app.New(cfg, logger)
 
     if err := application.Run(); err != nil {
-    	log.Fatal(err)
+        logger.Error("Application failed to start", "error", err)
+        os.Exit(1)
     }
 }
