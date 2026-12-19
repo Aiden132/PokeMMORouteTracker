@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10141e">
+    <title>PokéMMO Companion</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">P</div>
+            <div>
+                <h1>PokéMMO <span>Companion</span></h1>
+                <p>Your adventure dashboard</p>
+            </div>
+        </div>
+
+        <div class="connection-status">
+            <span class="status-indicator"></span>
+            <span id="route-status">Connecting...</span>
+        </div>
+    </header>
+
+    <nav class="navigation">
+        <button class="nav-button active" id="live-route-tab" data-view="live-route">
+            <span class="nav-icon">⌖</span>
+            Live Route
+        </button>
+
+        <button class="nav-button" id="pokedex-tab" data-view="pokedex">
+            <span class="nav-icon">▦</span>
+            Pokédex
+        </button>
+    </nav>
+
+    <main class="container">
+
+        <!-- LIVE ROUTE -->
+        <section id="live-route-view" class="page-view active">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">ADVENTURE TRACKER</p>
+                    <h2>Live Route</h2>
+                    <p class="subtitle">See which Pokémon are available in your current location.</p>
+                </div>
+                <div class="live-badge">
+                    <span></span> LIVE
+                </div>
+            </div>
+
+            <section class="route-panel">
+                <div class="route-panel-label">
+                    <span class="panel-icon">⌖</span>
+                    CURRENT LOCATION
+                </div>
+
+                <h3 id="current-route">Detecting route...</h3>
+                <p>PokéMMO location detection</p>
+            </section>
+
+            <section class="pokemon-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Available Pokémon</h2>
+                        <p class="subtitle">Encounter information for this location</p>
+                    </div>
+
+                    <span class="count-badge" id="pokemon-count">0 Pokémon</span>
+                </div>
+
+                <label class="filter-option">
+                    <input type="checkbox" id="uncaught-filter">
+                    <span class="custom-checkbox"></span>
+                    Show uncaught Pokémon only
+                </label>
+
+                <div id="pokemon-list" class="pokemon-list">
+                    <p class="loading">Waiting for Pokémon data...</p>
+                </div>
+            </section>
+
+        </section>
+
+        <!-- POKEDEX -->
+        <section id="pokedex-view" class="page-view">
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">COLLECTION TRACKER</p>
+                    <h2>Pokédex</h2>
+                    <p class="subtitle">Track your collection and see how far you've come.</p>
+                </div>
+            </div>
+
+            <section class="pokedex-overview">
+                <div class="overview-info">
+                    <div class="overview-label">POKÉMON CAUGHT</div>
+                    <div class="overview-number">
+                        <span id="caught-count">0</span>
+                        <span class="overview-divider">/</span>
+                        <span id="total-count">0</span>
+                    </div>
+                    <p>Keep working towards completing your collection.</p>
+                </div>
+
+                <div class="progress-circle">
+                    <div class="progress-circle-inner">
+                        <span id="progress-percentage">0%</span>
+                    </div>
+                </div>
+
+                <div class="progress-details">
+                    <div class="progress-label">
+                        <span>Collection progress</span>
+                        <strong id="progress-text">0%</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <p>Every Pokémon counts.</p>
+                </div>
+            </section>
+
+            <section class="pokedex-content">
+
+                <div class="pokedex-toolbar">
+                    <div>
+                        <h2>Your Pokémon</h2>
+                        <p class="subtitle">Search and manage your collection.</p>
+                    </div>
+
+                    <div class="pokedex-controls">
+                        <div class="search-box">
+                            <span>⌕</span>
+                            <input
+                                type="text"
+                                id="pokedex-search"
+                                placeholder="Search Pokémon..."
+                            >
+                        </div>
+
+                        <select id="pokedex-filter">
+                            <option value="all">All Pokémon</option>
+                            <option value="caught">Caught</option>
+                            <option value="uncaught">Not Caught</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="pokedex-list" class="pokedex-grid">
+                    <p class="loading">Loading Pokédex...</p>
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <span>PokéMMO Companion</span>
+        <span>Made for your adventure.</span>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

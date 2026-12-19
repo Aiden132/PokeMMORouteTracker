@@ -17,7 +17,13 @@ func NewTesseract(executable string) *Tesseract {
 }
 
 func (t *Tesseract) ReadText(imagePath string) (string, error) {
-	cmd := exec.Command(t.Executable, imagePath, "stdout")
+	// Tell Tesseract to recognize a single line of text.
+	cmd := exec.Command(
+		t.Executable,
+		imagePath,
+		"stdout",
+		"--psm", "7",
+	)
 
 	output, err := cmd.Output()
 	if err != nil {

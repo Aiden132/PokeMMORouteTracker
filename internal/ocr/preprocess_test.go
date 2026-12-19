@@ -17,8 +17,8 @@ func TestCropRoute(t *testing.T) {
 		t.Errorf("Expected width 600, got %d", bounds.Dx())
 	}
 
-	if bounds.Dy() != 200 {
-		t.Errorf("Expected height 200, got %d", bounds.Dy())
+	if bounds.Dy() != 40 {
+    	t.Errorf("Expected height 40, got %d", bounds.Dy())
 	}
 }
 

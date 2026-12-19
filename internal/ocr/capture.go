@@ -5,13 +5,12 @@ import (
 	"image/png"
 	"os"
 	"path/filepath"
-	"time"
 
 	"github.com/kbinani/screenshot"
 )
 
 func SnapRoute() (string, error) {
-	// Get the number of available displays.
+	// Check for available displays.
 	displayCount := screenshot.NumActiveDisplays()
 
 	if displayCount == 0 {
@@ -25,26 +24,35 @@ func SnapRoute() (string, error) {
 		return "", fmt.Errorf("capture display: %w", err)
 	}
 
-	// Create a screenshot filename.
-	filename := fmt.Sprintf("route-%s.png", time.Now().Format("20060102-150405"))
-	path := filepath.Join("..", "..", "data", filename)
+	// Create the data directory if it doesn't exist.
+	dataDir := "data"
 
-	// Create the screenshot file.
+	if err := os.MkdirAll(dataDir, 0755); err != nil {
+		return "", fmt.Errorf("create data directory: %w", err)
+	}
+
+	// Always overwrite the same screenshot.
+	path := filepath.Join(dataDir, "current-route.png")
+
 	file, err := os.Create(path)
 	if err != nil {
 		return "", fmt.Errorf("create screenshot: %w", err)
 	}
-	defer file.Close()
 
-	// Save the captured image as PNG.
 	if err := png.Encode(file, img); err != nil {
+		file.Close()
 		return "", fmt.Errorf("save screenshot: %w", err)
+	}
+
+	if err := file.Close(); err != nil {
+		return "", fmt.Errorf("close screenshot: %w", err)
 	}
 
 	return path, nil
 }
 
 func ReadCurrentRoute() (string, error) {
+	// Capture the current screen.
 	screenshotPath, err := SnapRoute()
 	if err != nil {
 		return "", err
@@ -55,39 +63,61 @@ func ReadCurrentRoute() (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("open screenshot: %w", err)
 	}
-	defer file.Close()
 
-	// Decode the PNG image.
 	img, err := png.Decode(file)
+	file.Close()
+
 	if err != nil {
 		return "", fmt.Errorf("decode screenshot: %w", err)
 	}
 
-	// Crop the top-left corner.
+	dataDir := filepath.Dir(screenshotPath)
+
+	// Crop the route information.
 	cropped := CropRoute(img)
 
-	// Save the cropped image so we can inspect it.
-	croppedPath := filepath.Join(filepath.Dir(screenshotPath), "route-crop.png")
+	// Save the cropped image.
+	croppedPath := filepath.Join(dataDir, "route-crop.png")
 
 	croppedFile, err := os.Create(croppedPath)
 	if err != nil {
-		return "", fmt.Errorf("create cropped screenshot: %w", err)
+		return "", fmt.Errorf("create cropped image: %w", err)
 	}
 
-	if err := png.Encode(croppedFile, cropped); err != nil {
-		croppedFile.Close()
-		return "", fmt.Errorf("save cropped screenshot: %w", err)
-	}
+	err = png.Encode(croppedFile, cropped)
 	croppedFile.Close()
 
-	// Run OCR on the cropped image.
+	if err != nil {
+		return "", fmt.Errorf("save cropped image: %w", err)
+	}
+
+	// Process the crop into black and white.
+	processed := ProcessRouteImage(cropped)
+
+	// Save the processed image.
+	processedPath := filepath.Join(dataDir, "route-processed.png")
+
+	processedFile, err := os.Create(processedPath)
+	if err != nil {
+		return "", fmt.Errorf("create processed image: %w", err)
+	}
+
+	err = png.Encode(processedFile, processed)
+	processedFile.Close()
+
+	if err != nil {
+		return "", fmt.Errorf("save processed image: %w", err)
+	}
+
+	// Run OCR on the processed image.
 	engine := NewTesseract("tesseract")
 
-	text, err := engine.ReadText(croppedPath)
+	text, err := engine.ReadText(processedPath)
 	if err != nil {
 		return "", err
 	}
 
+	// Extract the route name.
 	routeName := ExtractRouteName(text)
 
 	if routeName == "" {
